@@ -1,5 +1,8 @@
 # Weekly pull requests that keep the dependencies up to date: minor and patch
-# updates grouped in one pull request per ecosystem, major ones one by one.
+# updates grouped in one pull request per ecosystem (two for Python: the dev
+# group of pyproject.toml and the rest), major ones one by one. The ones for the
+# actions and for the dev group merge on their own once the checks pass
+# (.github/workflows/dependabot-auto-merge.yml).
 # New releases wait a week first, since a compromised release is usually caught
 # within days. (GitHub's container registry gives Dependabot no release dates,
 # so the uv image skips the wait.)
@@ -28,6 +31,11 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      # The dev group of pyproject.toml, apart from the rest so that the
+      # auto-merge workflow can take it.
+      dev-dependencies:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
       python-packages:
         patterns: ["*"]
         update-types: ["minor", "patch"]
