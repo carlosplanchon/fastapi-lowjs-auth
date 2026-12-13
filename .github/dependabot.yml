@@ -1,4 +1,4 @@
-# Weekly pull requests that keep the dependencies up to date: minor and patch
+# Monthly pull requests that keep the dependencies up to date: minor and patch
 # updates grouped in one pull request per ecosystem (two for Python: the dev
 # group of pyproject.toml and the rest), major ones one by one. The ones for the
 # actions and for the dev group merge on their own once the checks pass
@@ -13,7 +13,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
     groups:
@@ -25,7 +25,7 @@ updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     allow:
       - dependency-type: "all"
     cooldown:
@@ -44,7 +44,7 @@ updates:
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
     groups:
