@@ -2,10 +2,10 @@
 # keeps them up to date (.github/dependabot.yml); it only reads FROM lines.
 
 # uv's image, only for its binary.
-FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # Build stage: uv installs the locked dependencies, without the dev group, into /app/.venv.
-FROM python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS build
+FROM python:3.14.11-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0 AS build
 COPY --from=uv /uv /bin/uv
 # Compile the packages to bytecode now: at run time the app's user can't write to /app.
 # Copy files out of the cache mount instead of linking them, and use the image's
@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-install-project
 
 # Final stage: the same Python, the environment and the code. No uv, no dev tools.
-FROM python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+FROM python:3.14.11-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
 # An unprivileged user. UID 1000 is usually your user on the host, so it can read
 # the config.toml mounted from there.
 RUN groupadd --system --gid 1000 app \
